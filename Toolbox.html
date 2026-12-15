@@ -82,9 +82,9 @@
     font-size: 11px; font-weight: 700; color: #627191; text-transform: uppercase;
     letter-spacing: 1.5px; margin-bottom: 12px;
   }
-  .suite-cards { display: flex; gap: 14px; flex-wrap: wrap; }
+  .suite-cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
   .suite-card {
-    flex: 1; min-width: 230px; display: flex; align-items: center; gap: 14px;
+    flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px;
     padding: 16px 18px; border-radius: 12px; text-decoration: none;
     box-shadow: 0 2px 10px rgba(0,0,0,0.12); transition: transform .15s, box-shadow .15s;
     position: relative; overflow: hidden;
@@ -382,6 +382,14 @@
         <span class="suite-card-text">
           <span class="suite-card-name">Meet the Team</span>
           <span class="suite-card-sub">Get to know your registry colleagues · Penn network only</span>
+        </span>
+        <span class="suite-card-arrow">↗</span>
+      </a>
+      <a class="suite-card" href="https://pennmedcareg.github.io/tbt-catalog/Site_Specific_Resources.html" target="_blank" rel="noopener" style="background: linear-gradient(135deg, #5e2410 0%, #c2643c 100%);">
+        <span class="suite-card-icon"><img src="data:image/png;base64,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" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:9px;display:block;"></span>
+        <span class="suite-card-text">
+          <span class="suite-card-name">Site-Specific Resources</span>
+          <span class="suite-card-sub">Everything for one site in one place</span>
         </span>
         <span class="suite-card-arrow">↗</span>
       </a>
@@ -959,7 +967,6 @@ let categories = [
   {
     "id": "sites",
     "name": "Site-Specific Resources",
-    "note": "The source screenshot was cut off after Breast — add any missing site cards here.",
     "items": [
       {
         "name": "Bladder",
@@ -982,7 +989,13 @@ let categories = [
       {
         "name": "Breast",
         "access": "open",
-        "url": "",
+        "url": "https://pennmedcareg.github.io/tbt-catalog/Site_Specific_Resources.html#breast",
+        "source": "penn"
+      },
+      {
+        "name": "Pancreas",
+        "access": "open",
+        "url": "https://pennmedcareg.github.io/tbt-catalog/Site_Specific_Resources.html#pancreas",
         "source": "penn"
       }
     ]
